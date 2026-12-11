@@ -10,3 +10,11 @@ for sz in 12 14 16 20 24; do
   npx --yes lv_font_conv@1.5.3 --font "$TTF" -r "$R" --size $sz --bpp 4 --format lvgl --lv-include lvgl.h \
     --no-compress -o src/fonts/lv_font_tr_$sz.c --lv-font-name lv_font_tr_$sz
 done
+
+# Simge yazi tipi (Font Awesome 5 Free Solid, LVGL paketindeki woff): ampul, yatak, simsek, gunes, disli, oklar, goz...
+W=$(find .pio/libdeps -name "FontAwesome5-Solid+Brands+Regular.woff" | head -1)
+IR="0xF0EB,0xF236,0xF0E7,0xF185,0xF011,0xF013,0xF053,0xF06E,0xF070,0xF062,0xF063,0xF071,0xF00C"
+for sz in 16 24 40; do
+  npx --yes lv_font_conv@1.5.3 --font "$W" -r "$IR" --size $sz --bpp 4 --format lvgl --lv-include lvgl.h \
+    --no-compress -o src/fonts/lv_font_ico_$sz.c --lv-font-name lv_font_ico_$sz
+done
